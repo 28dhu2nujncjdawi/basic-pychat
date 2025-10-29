@@ -1,0 +1,25 @@
+#!/usr/bin/python3
+import socket
+import sys
+import threading
+import os
+os.system('clear')
+
+def run():
+    while True:
+        data = (conn.recv(1024).decode('utf-8'))
+        print(data)
+
+HOST=str(input("Input server IP: "))
+PORT=int(input("Imput server port: "))
+#HOST=str("localhost")
+#PORT=int(5004)
+
+os.system('clear')
+print(f"Listening on {HOST}:{PORT}...\n")
+server = socket.socket(family=socket.AF_INET, type=socket.SOCK_STREAM) #AF (Address family) INET (IPv4), and SOCK_STREAM = TCP
+server.bind((HOST, PORT))
+server.listen()
+conn, addr = server.accept()
+
+run()
